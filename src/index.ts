@@ -1,0 +1,1 @@
+export { OpenAICompatPlugin } from './plugin'

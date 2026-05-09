@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "opencode-llamacpp",
+  "version": "0.1.0",
+  "description": "OpenCode plugin for OpenAI-compatible API support with auto-detection and dynamic model discovery",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest watch",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "build": "npm run typecheck && npm run test:run",
+    "validate": "npm run lint && npm run typecheck && npm run test:run",
+    "validate:config": "bun scripts/validate-config.ts",
+    "release": "bun scripts/release.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "opencode",
+    "openai-compatible",
+    "llama.cpp",
+    "plugin",
+    "local-llm"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/strayge/opencode-llamacpp.git"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.0.166"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^25.0.3",
+    "@typescript-eslint/eslint-plugin": "^8.59.2",
+    "@typescript-eslint/parser": "^8.59.2",
+    "@vitest/coverage-v8": "^4.0.16",
+    "eslint": "^9.39.2",
+    "globals": "^17.6.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16"
+  }
+}
