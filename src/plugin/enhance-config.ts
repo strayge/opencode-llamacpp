@@ -103,13 +103,27 @@ export async function refreshModels(config: ConfigWithProviders, toastNotifier: 
         if (existing) continue
 
         const ctxSize = extractContextSize(model)
-        const modelConfig: { id: string; name: string; limit?: { context: number; output: number } } = {
+        const modelConfig: {
+          id: string
+          name: string
+          limit?: { context: number; output: number }
+          modalities?: { input: string[]; output: string[] }
+        } = {
           id: model.id,
           name: model.id,
         }
 
         if (ctxSize) {
           modelConfig.limit = { context: ctxSize, output: 16384 }
+        }
+
+        // Propagate multimodal capabilities from model architecture
+        const arch = model.architecture
+        if (arch && arch.input_modalities && arch.output_modalities) {
+          modelConfig.modalities = {
+            input: arch.input_modalities,
+            output: arch.output_modalities,
+          }
         }
 
         discoveredModels[modelKey] = modelConfig
